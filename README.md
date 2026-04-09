@@ -8,7 +8,7 @@
 python scripts/order_audio_by_script.py --audio-dir input/audio --script-path input/script.md --output-dir output
 ```
 
-运行前请准备好：
+运行前请准备好常见音频文件，例如 `wav`、`mp3`、`m4a`、`flac`、`aac` 或 `ogg`：
 
 - `input/audio/`：放待识别的音频文件
 - `input/script.md`：放文字稿或排序依据

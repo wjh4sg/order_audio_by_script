@@ -1,6 +1,7 @@
 import csv
 from pathlib import Path
 import re
+import shutil
 from shutil import copy2
 
 from audio_ordering.models import MatchResult, OrderingArtifacts
@@ -76,6 +77,12 @@ def write_preview_files(matches: list[MatchResult], output_dir: Path) -> Orderin
 
 
 def copy_sorted_audio(matches: list[MatchResult], target_dir: Path) -> None:
+    if target_dir.exists():
+        for child in target_dir.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
     target_dir.mkdir(parents=True, exist_ok=True)
     for match in matches:
         copy2(match.clip.source_path, target_dir / build_output_name(match))
