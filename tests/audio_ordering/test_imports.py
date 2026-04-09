@@ -1,3 +1,13 @@
+from pathlib import Path
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[2]
+root_str = str(ROOT)
+if root_str not in sys.path:
+    sys.path.insert(0, root_str)
+
+
 def test_package_imports_work() -> None:
     from audio_ordering.app import run_ordering
     from audio_ordering.matcher import match_clips_to_script_order
