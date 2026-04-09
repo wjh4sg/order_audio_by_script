@@ -5,7 +5,7 @@
 ## 使用
 
 ```bash
-python scripts/order_audio_by_script.py
+python scripts/order_audio_by_script.py --audio-dir input/audio --script-path input/script.md --output-dir output
 ```
 
 运行前请准备好：
@@ -14,3 +14,5 @@ python scripts/order_audio_by_script.py
 - `input/script.md`：放文字稿或排序依据
 
 输出结果会写入 `output/`。
+
+如果你希望直接复制排序后的音频文件，可以再加上 `--execute`。
